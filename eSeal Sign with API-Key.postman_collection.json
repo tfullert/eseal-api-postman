@@ -1,0 +1,430 @@
+{
+  "info": {
+    "_postman_id": "d21182e7-7888-49a0-80b5-a7c1aa7bf922",
+    "name": "eSeal Sign with API-Key",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "269716"
+  },
+  "item": [
+    {
+      "name": "1 - DTM: CSC Credential List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "pm.collectionVariables.set(\"CREDENTIAL_ID\", jsonData.credentialIDs[0]);",
+              "",
+              "console.log(\"CREDENTIAL_ID saved:\", pm.collectionVariables.get(\"CREDENTIAL_ID\"))"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "user-agent": true,
+          "content-type": true,
+          "accept": true,
+          "accept-encoding": true,
+          "connection": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "value",
+              "value": "{{eseal_api_key}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "x-api-key",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "",
+            "value": "",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/documentmanager/csc/v1/credentials/list?user_id={{user_id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "documentmanager",
+            "csc",
+            "v1",
+            "credentials",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2 - DTM: CSC Credential Info",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "content-type": true,
+          "user-agent": true,
+          "accept": true,
+          "connection": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "value",
+              "value": "{{eseal_api_key}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "x-api-key",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json; charset=UTF-8",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"credentialID\": \"{{CREDENTIAL_ID}}\",\n    \"certificates\":\"chain\",\n    \"authInfo\": true,\n    \"certInfo\": true,\n    \"lang\":\"en_US\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/documentmanager/csc/v1/credentials/info",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "documentmanager",
+            "csc",
+            "v1",
+            "credentials",
+            "info"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3 - DTM: CSC Credential Authorize",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "pm.collectionVariables.set(\"SAD\", jsonData.SAD);",
+              "",
+              "console.log(\"SAD saved:\", pm.collectionVariables.get(\"SAD\"));"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "value",
+              "value": "{{eseal_api_key}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "x-api-key",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"credentialID\": \"{{CREDENTIAL_ID}}\",\n    \"numSignatures\": 10,\n    \"description\": \"DTM API Document Signing Bulk (10)\",\n    \"hash\": [\n        \"SNzO9cS5ndouARdTNRN8iM6myPm1xQA0GuNQUD8Pj1M=\",\n        \"eEeeHTAmSubOE+EsL2QYYv9vTHN9aWAlhGroDJE2KNM=\",\n        \"vez70lhbvSMdAYffm/71F0+4kzBLwNtFrB4vZ3TDAfE=\",\n        \"gkQaEgdzXAgrdb0PpymScSqJAzKnlYIQxA57ZelMU4M=\",\n        \"DUArjE9+DG7pGDPOc64xrEy+XATbVb1E1Cvt/Bs+RC0=\"\n    ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/documentmanager/csc/v1/credentials/authorize",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "documentmanager",
+            "csc",
+            "v1",
+            "credentials",
+            "authorize"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4-6 - DTM: CSC Signatures signHash",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "packages": {},
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "user-agent": true,
+          "accept": true,
+          "accept-encoding": true,
+          "connection": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "value",
+              "value": "{{eseal_api_key}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "x-api-key",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"credentialID\": \"{{CREDENTIAL_ID}}\",\n    \"SAD\": \"{{SAD}}\",\n    \"hash\": [\n        \"cYrSWQFuDGU4RJ8Jek8oAERxraSpSFRGZC32Tm0YaB8=\",\n        \"xZfrlE9ysrdG9EaJrG0IUq5b9kmDMxTyPOybAm2aZUc=\",\n        \"Pfoi/vQtp+f00eOWQhUqdI0/p91+riMPI3kpjXx4Mmc=\",\n        \"5kvH3WMDhzMI7mpKdQoaEdmaFEjCPoaGON9yNbEt4qM=\",\n        \"nyCwjvM3uQQCiBJleVqPwzs7me1t7GcnMkojvE5howo=\"\n    ],\n    \"hashAlgo\": \"2.16.840.1.101.3.4.2.1\",\n    \"signAlgo\": \"1.2.840.113549.1.1.11\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/documentmanager/csc/v1/signatures/signHash",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "documentmanager",
+            "csc",
+            "v1",
+            "signatures",
+            "signHash"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5 - DTM: extendTransaction",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "pm.collectionVariables.set(\"SAD\", jsonData.SAD);",
+              "",
+              "console.log(\"SAD saved:\", pm.collectionVariables.get(\"SAD\"));"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "value",
+              "value": "{{eseal_api_key}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "x-api-key",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "x-api-key",
+            "value": "",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"hash\": [\n        \"cYrSWQFuDGU4RJ8Jek8oAERxraSpSFRGZC32Tm0YaB8=\",\n        \"xZfrlE9ysrdG9EaJrG0IUq5b9kmDMxTyPOybAm2aZUc=\",\n        \"Pfoi/vQtp+f00eOWQhUqdI0/p91+riMPI3kpjXx4Mmc=\",\n        \"5kvH3WMDhzMI7mpKdQoaEdmaFEjCPoaGON9yNbEt4qM=\",\n        \"nyCwjvM3uQQCiBJleVqPwzs7me1t7GcnMkojvE5howo=\"\n    ],\n    \"credentialID\": \"{{CREDENTIAL_ID}}\",\n    \"SAD\": \"{{SAD}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/documentmanager/csc/v1/credentials/extendTransaction",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "documentmanager",
+            "csc",
+            "v1",
+            "credentials",
+            "extendTransaction"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "eseal_api_key",
+      "secret": true
+    },
+    {
+      "key": "user_id",
+      "value": ""
+    },
+    {
+      "key": "CREDENTIAL_ID",
+      "value": ""
+    },
+    {
+      "key": "HASH",
+      "value": ""
+    },
+    {
+      "key": "SAD",
+      "value": ""
+    }
+  ]
+}
